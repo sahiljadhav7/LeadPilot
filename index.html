@@ -1,0 +1,4133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LeadPilot — HSR Motors</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --surface2: #f1f3f4;
+        --surface3: #e8eaed;
+        --border: #dadce0;
+        --accent: #1a73e8;
+        --accent2: #34a853;
+        --gold: #fbbc04;
+        --green: #34a853;
+        --blue: #4285f4;
+        --purple: #9c27b0;
+        --text: #202124;
+        --text2: #5f6368;
+        --text3: #80868b;
+        --sidebar-w: 220px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* SCREEN SYSTEM */
+      .screen {
+        display: none;
+      }
+      .screen.active {
+        display: flex;
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: var(--sidebar-w);
+        min-height: 100vh;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        padding: 24px 20px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logo-badge {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-icon {
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+        border-radius: 9px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        color: var(--accent);
+      }
+
+      .logo-text {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.3px;
+        color: var(--text);
+      }
+
+      .logo-sub {
+        font-size: 10px;
+        color: var(--text3);
+        font-weight: 400;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .nav {
+        padding: 16px 12px;
+        flex: 1;
+      }
+
+      .nav-section-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text3);
+        padding: 8px 8px 6px;
+        font-weight: 500;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.15s;
+        color: var(--text2);
+        font-size: 13.5px;
+        font-weight: 400;
+        margin-bottom: 2px;
+      }
+
+      .nav-item:hover {
+        background: var(--surface2);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: rgba(26, 115, 232, 0.1);
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .nav-item.active .nav-icon {
+        color: var(--accent);
+      }
+
+      .nav-icon {
+        font-size: 16px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .nav-badge {
+        margin-left: auto;
+        background: var(--accent);
+        color: white;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 20px;
+      }
+
+      .sidebar-footer {
+        padding: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .user-card {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #e3f2fd, #f3e5f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+
+      .user-info-name {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .user-info-role {
+        font-size: 11px;
+        color: var(--text3);
+      }
+
+      /* MAIN CONTENT */
+      .main {
+        margin-left: var(--sidebar-w);
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* TOPBAR */
+      .topbar {
+        height: 58px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        gap: 16px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .topbar-title {
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        flex: 1;
+      }
+
+      .search-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 12px;
+        width: 240px;
+      }
+
+      .search-bar input {
+        background: none;
+        border: none;
+        outline: none;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--text);
+        width: 100%;
+      }
+
+      .search-bar input::placeholder {
+        color: var(--text3);
+      }
+
+      .topbar-btn {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: "DM Sans", sans-serif;
+        transition: all 0.15s;
+      }
+
+      .topbar-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+      }
+
+      .topbar-btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+      .topbar-btn.primary:hover {
+        background: #1557b0;
+      }
+
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        color: var(--text2);
+        transition: all 0.15s;
+      }
+
+      .icon-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+      }
+
+      .notif-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        position: absolute;
+        top: 6px;
+        right: 6px;
+      }
+
+      /* CONTENT AREA */
+      .content {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+      }
+
+      /* STATUS PILLS */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.2px;
+      }
+
+      .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+      .pill.new {
+        background: rgba(61, 142, 248, 0.15);
+        color: #3d8ef8;
+      }
+      .pill.new .pill-dot {
+        background: #3d8ef8;
+      }
+      .pill.contacted {
+        background: rgba(245, 185, 68, 0.15);
+        color: #f5b944;
+      }
+      .pill.contacted .pill-dot {
+        background: #f5b944;
+      }
+      .pill.qualified {
+        background: rgba(46, 213, 115, 0.15);
+        color: #2ed573;
+      }
+      .pill.qualified .pill-dot {
+        background: #2ed573;
+      }
+      .pill.notinterested {
+        background: rgba(255, 100, 100, 0.15);
+        color: #ff6464;
+      }
+      .pill.notinterested .pill-dot {
+        background: #ff6464;
+      }
+      .pill.closed {
+        background: rgba(155, 89, 245, 0.15);
+        color: #9b59f5;
+      }
+      .pill.closed .pill-dot {
+        background: #9b59f5;
+      }
+      .pill.followup {
+        background: rgba(255, 107, 53, 0.15);
+        color: var(--accent2);
+      }
+      .pill.followup .pill-dot {
+        background: var(--accent2);
+      }
+
+      /* SOURCE TAGS */
+      .src-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 500;
+        background: var(--surface3);
+        color: var(--text2);
+        border: 1px solid var(--border);
+      }
+
+      /* ============================================================
+     SCREEN 1: LEAD LISTING
+  ============================================================ */
+
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+
+      .filter-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 13px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .filter-chip:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+      .filter-chip.active {
+        background: rgba(232, 55, 44, 0.12);
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .leads-table {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .table-header {
+        display: grid;
+        grid-template-columns: 28px 200px 130px 140px 120px 100px 110px 80px 56px;
+        gap: 0;
+        padding: 10px 16px;
+        background: var(--surface2);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .th {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text3);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        transition: color 0.15s;
+      }
+
+      .th:hover {
+        color: var(--text2);
+      }
+
+      .table-row {
+        display: grid;
+        grid-template-columns: 28px 200px 130px 140px 120px 100px 110px 80px 56px;
+        gap: 0;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+
+      .table-row:last-child {
+        border-bottom: none;
+      }
+      .table-row:hover {
+        background: var(--surface2);
+      }
+
+      .td {
+        font-size: 13.5px;
+        color: var(--text2);
+      }
+      .td.name {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .td.phone {
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+      }
+
+      .checkbox {
+        width: 16px;
+        height: 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface2);
+        cursor: pointer;
+      }
+
+      .lead-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: white;
+        margin-right: 8px;
+        flex-shrink: 0;
+      }
+
+      .lead-name-cell {
+        display: flex;
+        align-items: center;
+      }
+
+      .td-actions {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+      }
+
+      .action-btn {
+        width: 26px;
+        height: 26px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+        color: var(--text3);
+        transition: all 0.12s;
+      }
+
+      .action-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+        border-color: #3a4058;
+      }
+
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 0 0 12px 12px;
+        margin-top: -1px;
+      }
+
+      .pagination-info {
+        font-size: 12.5px;
+        color: var(--text3);
+      }
+
+      .page-btns {
+        display: flex;
+        gap: 4px;
+      }
+      .page-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-size: 12.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.12s;
+        font-family: "DM Sans", sans-serif;
+      }
+      .page-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+      }
+      .page-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: white;
+      }
+
+      /* ============================================================
+     SCREEN 2: LEAD DETAILS
+  ============================================================ */
+
+      .details-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .card {
+        background: var(--surface);
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .card-header {
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .card-body {
+        padding: 24px;
+      }
+
+      .lead-hero {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .lead-hero-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .lead-hero-name {
+        font-family: "Syne", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+      }
+
+      .lead-hero-meta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 4px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .info-field label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text3);
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .info-field .value {
+        font-size: 13.5px;
+        color: var(--text);
+        font-weight: 400;
+      }
+
+      .info-field .value.mono {
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .timeline-item {
+        display: flex;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .timeline-item:last-child {
+        border-bottom: none;
+      }
+
+      .timeline-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        flex-shrink: 0;
+      }
+
+      .timeline-icon.call {
+        background: rgba(46, 213, 115, 0.15);
+        color: #2ed573;
+      }
+      .timeline-icon.note {
+        background: rgba(61, 142, 248, 0.15);
+        color: #3d8ef8;
+      }
+      .timeline-icon.status {
+        background: rgba(155, 89, 245, 0.15);
+        color: #9b59f5;
+      }
+      .timeline-icon.whatsapp {
+        background: rgba(46, 213, 115, 0.15);
+        color: #2ed573;
+      }
+
+      .timeline-content-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .timeline-content-body {
+        font-size: 12.5px;
+        color: var(--text2);
+        margin-top: 2px;
+        line-height: 1.5;
+      }
+
+      .timeline-time {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 3px;
+      }
+
+      .note-input-area {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        padding: 16px 20px;
+        border-top: 1px solid var(--border);
+        background: var(--surface2);
+      }
+
+      .note-input-area textarea {
+        flex: 1;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--text);
+        resize: none;
+        outline: none;
+        height: 60px;
+      }
+
+      .note-input-area textarea::placeholder {
+        color: var(--text3);
+      }
+
+      .status-select {
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--text);
+        outline: none;
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .score-bar-container {
+        margin-top: 4px;
+      }
+
+      .score-track {
+        height: 6px;
+        background: var(--surface3);
+        border-radius: 3px;
+        overflow: hidden;
+      }
+
+      .score-fill {
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+      }
+
+      .score-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 4px;
+      }
+
+      .interest-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        background: var(--surface3);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 12px;
+        color: var(--text2);
+        margin: 3px;
+      }
+
+      /* ============================================================
+     SCREEN 3: LEAD MANAGEMENT (Kanban)
+  ============================================================ */
+
+      .kanban-board {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        padding-bottom: 16px;
+        align-items: flex-start;
+      }
+
+      .kanban-col {
+        min-width: 240px;
+        width: 240px;
+        flex-shrink: 0;
+      }
+
+      .kanban-col-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-radius: 10px 10px 0 0;
+        border: 1px solid var(--border);
+        border-bottom: none;
+        background: var(--surface);
+      }
+
+      .col-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+
+      .col-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .col-count {
+        background: var(--surface3);
+        color: var(--text3);
+        font-size: 11px;
+        padding: 1px 7px;
+        border-radius: 10px;
+      }
+
+      .kanban-cards {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 10px 10px;
+        padding: 8px;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .kcard {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 12px;
+        cursor: grab;
+        transition: all 0.15s;
+      }
+
+      .kcard:hover {
+        border-color: #3a4058;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .kcard-top {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .kcard-avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .kcard-name {
+        font-size: 13px;
+        font-weight: 500;
+        flex: 1;
+      }
+      .kcard-score {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .kcard-model {
+        font-size: 12px;
+        color: var(--text3);
+        margin-bottom: 7px;
+      }
+
+      .kcard-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .kcard-source {
+        font-size: 11px;
+        color: var(--text3);
+      }
+      .kcard-date {
+        font-size: 11px;
+        color: var(--text3);
+      }
+
+      .kcard-tag {
+        display: inline-block;
+        padding: 2px 7px;
+        border-radius: 4px;
+        font-size: 10.5px;
+        font-weight: 500;
+        background: var(--surface2);
+        color: var(--text3);
+        border: 1px solid var(--border);
+      }
+
+      .kcard.priority {
+        border-left: 3px solid var(--gold);
+      }
+
+      .add-lead-col {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text3);
+        font-size: 12.5px;
+        padding: 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 1.5px dashed var(--border);
+        transition: all 0.15s;
+      }
+
+      .add-lead-col:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ============================================================
+     SCREEN 4: DASHBOARD
+  ============================================================ */
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 20px 24px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+      }
+
+      .stat-card.blue::before {
+        background: var(--blue);
+      }
+      .stat-card.gold::before {
+        background: var(--gold);
+      }
+      .stat-card.green::before {
+        background: var(--green);
+      }
+      .stat-card.red::before {
+        background: var(--accent);
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text3);
+        margin-bottom: 8px;
+      }
+
+      .stat-value {
+        font-family: "Syne", sans-serif;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .stat-card.blue .stat-value {
+        color: var(--blue);
+      }
+      .stat-card.gold .stat-value {
+        color: var(--gold);
+      }
+      .stat-card.green .stat-value {
+        color: var(--green);
+      }
+      .stat-card.red .stat-value {
+        color: var(--accent);
+      }
+
+      .stat-change {
+        font-size: 12px;
+        color: var(--text3);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .stat-change.up {
+        color: var(--green);
+      }
+      .stat-change.down {
+        color: var(--accent);
+      }
+
+      .stat-icon {
+        position: absolute;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 32px;
+        opacity: 0.08;
+      }
+
+      .charts-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+
+      .chart-placeholder {
+        padding: 20px;
+        position: relative;
+      }
+
+      /* BAR CHART */
+      .bar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 140px;
+        padding-top: 10px;
+      }
+
+      .bar-group {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+      .bar {
+        width: 100%;
+        border-radius: 5px 5px 0 0;
+        min-height: 4px;
+        position: relative;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+
+      .bar:hover {
+        opacity: 0.8;
+      }
+
+      .bar-label {
+        font-size: 10.5px;
+        color: var(--text3);
+        text-align: center;
+      }
+
+      .bar-val {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text2);
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+
+      /* DONUT CHART */
+      .donut-wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .donut-svg {
+        flex-shrink: 0;
+      }
+
+      .donut-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .donut-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--text2);
+      }
+
+      .donut-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .donut-pct {
+        margin-left: auto;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* FUNNEL */
+      .funnel-container {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 4px 0;
+      }
+
+      .funnel-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .funnel-label {
+        font-size: 12px;
+        color: var(--text2);
+        width: 100px;
+        flex-shrink: 0;
+        text-align: right;
+      }
+      .funnel-track {
+        flex: 1;
+        height: 28px;
+        background: var(--surface3);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .funnel-fill {
+        height: 100%;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        padding-left: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+        transition: width 0.5s;
+      }
+      .funnel-count {
+        font-size: 12px;
+        color: var(--text3);
+        width: 36px;
+        text-align: right;
+      }
+
+      /* RECENT TABLE */
+      .mini-table-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .mini-table-row:last-child {
+        border-bottom: none;
+      }
+
+      .mini-name {
+        flex: 1;
+        font-weight: 500;
+      }
+      .mini-score {
+        font-size: 12px;
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      /* SOURCE BREAKDOWN */
+      .source-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+      }
+
+      .source-row:last-child {
+        border-bottom: none;
+      }
+
+      .source-name {
+        flex: 1;
+        color: var(--text);
+        font-weight: 400;
+      }
+      .source-track {
+        width: 100px;
+        height: 5px;
+        background: var(--surface3);
+        border-radius: 3px;
+      }
+      .source-fill {
+        height: 100%;
+        border-radius: 3px;
+      }
+      .source-count {
+        color: var(--text2);
+        font-weight: 600;
+        font-size: 13px;
+        min-width: 30px;
+        text-align: right;
+      }
+
+      /* MODAL */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 999;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-overlay.open {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        width: 540px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-header {
+        padding: 20px 24px 16px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .modal-title {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .close-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--text2);
+        transition: all 0.15s;
+      }
+
+      .close-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+      }
+
+      .modal-body {
+        padding: 20px 24px;
+      }
+      .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .form-group.full {
+        grid-column: 1 / -1;
+      }
+
+      .form-group label {
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        color: var(--text3);
+      }
+
+      .form-input {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 9px 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--text);
+        outline: none;
+        transition: border-color 0.15s;
+        width: 100%;
+      }
+
+      .form-input:focus {
+        border-color: var(--accent);
+      }
+      .form-input::placeholder {
+        color: var(--text3);
+      }
+
+      /* TOOLTIP for automation hint */
+      .automation-hint {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: rgba(61, 142, 248, 0.08);
+        border: 1px solid rgba(61, 142, 248, 0.2);
+        border-radius: 8px;
+        font-size: 12.5px;
+        color: #7bb3fb;
+        margin-bottom: 16px;
+      }
+
+      /* ALERT BANNERS */
+      .alert-banner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 16px;
+        border-radius: 9px;
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .alert-banner.info {
+        background: rgba(61, 142, 248, 0.1);
+        border: 1px solid rgba(61, 142, 248, 0.2);
+        color: #7bb3fb;
+      }
+
+      .alert-banner.warn {
+        background: rgba(245, 185, 68, 0.1);
+        border: 1px solid rgba(245, 185, 68, 0.25);
+        color: #f5b944;
+      }
+
+      /* ASSIGNMENT CHIP */
+      .assign-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 12px;
+        color: var(--text2);
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+
+      .assign-chip:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      /* SCROLLBAR */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--surface3);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #2a2f3f;
+      }
+
+      /* SECTION DIVIDER */
+      .section-gap {
+        margin-bottom: 20px;
+      }
+      .divider {
+        height: 1px;
+        background: var(--border);
+        margin: 16px 0;
+      }
+
+      /* Responsive helper */
+      .flex-row {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .flex-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      /* Back btn */
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text3);
+        font-size: 13px;
+        cursor: pointer;
+        transition: color 0.15s;
+        margin-bottom: 16px;
+        width: fit-content;
+      }
+      .back-btn:hover {
+        color: var(--text);
+      }
+
+      /* Breadcrumb */
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: var(--text3);
+        margin-bottom: 16px;
+      }
+      .breadcrumb .crumb {
+        cursor: pointer;
+        transition: color 0.15s;
+      }
+      .breadcrumb .crumb:hover {
+        color: var(--text2);
+      }
+      .breadcrumb .sep {
+        color: var(--text3);
+      }
+      .breadcrumb .current {
+        color: var(--text);
+      }
+
+      /* Quick action bar */
+      .quick-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .q-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        color: var(--text2);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .q-btn:hover {
+        background: var(--surface3);
+        color: var(--text);
+        border-color: #3a4058;
+      }
+      .q-btn.call {
+        border-color: rgba(46, 213, 115, 0.4);
+        color: #2ed573;
+        background: rgba(46, 213, 115, 0.06);
+      }
+      .q-btn.call:hover {
+        background: rgba(46, 213, 115, 0.12);
+      }
+      .q-btn.whatsapp {
+        border-color: rgba(46, 213, 115, 0.4);
+        color: #25d366;
+        background: rgba(37, 211, 102, 0.06);
+      }
+      .q-btn.whatsapp:hover {
+        background: rgba(37, 211, 102, 0.12);
+      }
+      .q-btn.danger {
+        border-color: rgba(232, 55, 44, 0.3);
+        color: #ff6464;
+        background: rgba(232, 55, 44, 0.05);
+      }
+      .q-btn.danger:hover {
+        background: rgba(232, 55, 44, 0.1);
+      }
+
+      /* Kanban add button */
+      .k-add-btn {
+        width: 100%;
+        padding: 8px;
+        border: 1.5px dashed var(--border);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text3);
+        font-size: 12.5px;
+        font-family: "DM Sans", sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.15s;
+      }
+
+      .k-add-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* Responsive screen label */
+      .screen-nav-label {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-size: 12px;
+        color: var(--text2);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .snl-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      /* Tooltip tag */
+      .auto-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        background: rgba(61, 142, 248, 0.12);
+        color: #3d8ef8;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* REMINDERS */
+      .reminder-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .reminder-item:last-child {
+        border-bottom: none;
+      }
+      .reminder-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .reminder-content {
+        flex: 1;
+      }
+      .reminder-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .reminder-meta {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .reminder-btn {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .reminder-btn:hover {
+        background: var(--accent2);
+      }
+
+      /* ALERTS */
+      .alert-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .alert-item:last-child {
+        border-bottom: none;
+      }
+      .alert-item.warning .alert-icon {
+        color: var(--gold);
+      }
+      .alert-item.success .alert-icon {
+        color: var(--green);
+      }
+      .alert-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .alert-content {
+        flex: 1;
+      }
+      .alert-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .alert-meta {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+
+      /* COMMENTS */
+      .comment-item {
+        display: flex;
+        gap: 10px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .comment-item:last-child {
+        border-bottom: none;
+      }
+      .comment-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3d8ef8, #9b59f5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+        flex-shrink: 0;
+      }
+      .comment-content {
+        flex: 1;
+      }
+      .comment-author {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .comment-text {
+        font-size: 12px;
+        color: var(--text2);
+        margin: 4px 0;
+      }
+      .comment-time {
+        font-size: 10px;
+        color: var(--text3);
+      }
+      .comment-input textarea {
+        width: 100%;
+        height: 60px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        resize: none;
+      }
+      .comment-input textarea::placeholder {
+        color: var(--text3);
+      }
+
+      /* SYNC INDICATOR */
+      .sync-indicator {
+        font-size: 12px;
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================================
+     SCREEN 1: LEAD LISTING
+============================================================ -->
+    <div class="screen active" id="screen-listing" style="min-height: 100vh">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-badge">
+            <div class="logo-icon">🚗</div>
+            <div>
+              <div class="logo-text">LeadPilot</div>
+              <div class="logo-sub">HSR Motors</div>
+            </div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-section-label">Main</div>
+          <div class="nav-item active" onclick="showScreen('listing')">
+            <span class="nav-icon">☰</span> Lead Listing
+            <span class="nav-badge">148</span>
+          </div>
+          <div class="nav-item" onclick="showScreen('details')">
+            <span class="nav-icon">👤</span> Lead Details
+          </div>
+          <div class="nav-item" onclick="showScreen('kanban')">
+            <span class="nav-icon">⬜</span> Lead Management
+          </div>
+          <div class="nav-item" onclick="showScreen('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+          <div class="nav-section-label" style="margin-top: 12px">Tools</div>
+          <div class="nav-item">
+            <span class="nav-icon">📤</span> Import / Export
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">⚙️</span> Automations
+            <span class="auto-tag" style="margin-left: auto">Beta</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🔔</span> Reminders
+            <span class="nav-badge">3</span>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="avatar">RK</div>
+            <div>
+              <div class="user-info-name">Rajan Kumar</div>
+              <div class="user-info-role">Sales Executive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="main">
+        <div class="topbar">
+          <div class="topbar-title">Lead Listing</div>
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Search by name, phone, model…" />
+          </div>
+          <button
+            class="topbar-btn"
+            onclick="
+              document.getElementById('importModal').classList.add('open')
+            "
+          >
+            ⬆ Import
+          </button>
+          <button
+            class="topbar-btn primary"
+            onclick="
+              document.getElementById('addLeadModal').classList.add('open')
+            "
+          >
+            + Add Lead
+          </button>
+          <div class="icon-btn" style="position: relative">
+            🔔
+            <div class="notif-dot"></div>
+          </div>
+        </div>
+
+        <div class="content">
+          <!-- Alert -->
+          <div class="alert-banner warn">
+            ⏰ <strong>5 leads</strong> have not been contacted in over 48 hours
+            —
+            <span
+              style="
+                text-decoration: underline;
+                cursor: pointer;
+                font-weight: 500;
+              "
+              >Review now →</span
+            >
+          </div>
+
+          <!-- Filters -->
+          <div class="filter-row">
+            <button class="filter-chip active">
+              All <span style="opacity: 0.6">148</span>
+            </button>
+            <button class="filter-chip">
+              🔵 New <span style="opacity: 0.6">34</span>
+            </button>
+            <button class="filter-chip">
+              🟡 Contacted <span style="opacity: 0.6">52</span>
+            </button>
+            <button class="filter-chip">
+              🟢 Qualified <span style="opacity: 0.6">28</span>
+            </button>
+            <button class="filter-chip">
+              🔴 Not Interested <span style="opacity: 0.6">19</span>
+            </button>
+            <button class="filter-chip">
+              🟣 Closed <span style="opacity: 0.6">15</span>
+            </button>
+            <div style="margin-left: auto; display: flex; gap: 8px">
+              <button class="topbar-btn">⬇ Sort by Date</button>
+              <button class="topbar-btn">⚙ Filters</button>
+            </div>
+          </div>
+
+          <!-- TABLE -->
+          <div class="leads-table">
+            <div class="table-header">
+              <div class="th"><input type="checkbox" class="checkbox" /></div>
+              <div class="th">Customer ↕</div>
+              <div class="th">Phone</div>
+              <div class="th">Interested In ↕</div>
+              <div class="th">Source</div>
+              <div class="th">Score ↕</div>
+              <div class="th">Status ↕</div>
+              <div class="th">Date ↕</div>
+              <div class="th"></div>
+            </div>
+
+            <!-- Row 1 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #e8372c, #ff6b35);
+                    "
+                  >
+                    AK
+                  </div>
+                  Arjun Kapoor
+                </div>
+              </div>
+              <div class="td phone">+91 98765 43210</div>
+              <div class="td">Swift Dzire VXI</div>
+              <div class="td"><span class="src-tag">🌐 Website</span></div>
+              <div class="td">
+                <span style="color: var(--green); font-weight: 600">87%</span>
+              </div>
+              <div class="td">
+                <span class="pill new"><span class="pill-dot"></span>New</span>
+              </div>
+              <div class="td" style="font-size: 12px">Today, 9:41am</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn" title="Call">📞</div>
+                  <div class="action-btn" title="Note">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #3d8ef8, #9b59f5);
+                    "
+                  >
+                    PS
+                  </div>
+                  Priya Sharma
+                </div>
+              </div>
+              <div class="td phone">+91 99887 76543</div>
+              <div class="td">Brezza ZXI+</div>
+              <div class="td"><span class="src-tag">📘 Facebook</span></div>
+              <div class="td">
+                <span style="color: var(--gold); font-weight: 600">72%</span>
+              </div>
+              <div class="td">
+                <span class="pill contacted"
+                  ><span class="pill-dot"></span>Contacted</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Today, 8:15am</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #2ed573, #3d8ef8);
+                    "
+                  >
+                    RV
+                  </div>
+                  Rohit Verma
+                </div>
+              </div>
+              <div class="td phone">+91 97654 32100</div>
+              <div class="td">Creta SX (O) Diesel</div>
+              <div class="td"><span class="src-tag">🔍 Google Ads</span></div>
+              <div class="td">
+                <span style="color: var(--green); font-weight: 600">94%</span>
+              </div>
+              <div class="td">
+                <span class="pill qualified"
+                  ><span class="pill-dot"></span>Qualified</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Yesterday</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #f5b944, #ff6b35);
+                    "
+                  >
+                    SN
+                  </div>
+                  Sneha Nair
+                </div>
+              </div>
+              <div class="td phone">+91 91234 56789</div>
+              <div class="td">Baleno Alpha MT</div>
+              <div class="td"><span class="src-tag">🐦 Twitter</span></div>
+              <div class="td">
+                <span style="color: var(--text3); font-weight: 600">41%</span>
+              </div>
+              <div class="td">
+                <span class="pill followup"
+                  ><span class="pill-dot"></span>Follow-up</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Yesterday</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #9b59f5, #3d8ef8);
+                    "
+                  >
+                    AM
+                  </div>
+                  Ankit Mehta
+                </div>
+              </div>
+              <div class="td phone">+91 88001 22233</div>
+              <div class="td">Fortuner 4x4 AT</div>
+              <div class="td"><span class="src-tag">🎪 Auto Expo</span></div>
+              <div class="td">
+                <span style="color: var(--gold); font-weight: 600">68%</span>
+              </div>
+              <div class="td">
+                <span class="pill contacted"
+                  ><span class="pill-dot"></span>Contacted</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Mar 3, 2025</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 6 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #ff6b35, #f5b944);
+                    "
+                  >
+                    DG
+                  </div>
+                  Divya Gupta
+                </div>
+              </div>
+              <div class="td phone">+91 95550 44456</div>
+              <div class="td">Nexon EV Max</div>
+              <div class="td"><span class="src-tag">🌐 Website</span></div>
+              <div class="td">
+                <span style="color: var(--text3); font-weight: 600">29%</span>
+              </div>
+              <div class="td">
+                <span class="pill notinterested"
+                  ><span class="pill-dot"></span>Not Interested</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Mar 2, 2025</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 7 -->
+            <div class="table-row" onclick="showScreen('details')">
+              <div class="td"><input type="checkbox" class="checkbox" /></div>
+              <div class="td name">
+                <div class="lead-name-cell">
+                  <div
+                    class="lead-avatar"
+                    style="
+                      background: linear-gradient(135deg, #2ed573, #f5b944);
+                    "
+                  >
+                    KR
+                  </div>
+                  Karan Rao
+                </div>
+              </div>
+              <div class="td phone">+91 77889 90012</div>
+              <div class="td">Grand Vitara Hybrid</div>
+              <div class="td"><span class="src-tag">📘 Facebook</span></div>
+              <div class="td">
+                <span style="color: var(--green); font-weight: 600">91%</span>
+              </div>
+              <div class="td">
+                <span class="pill qualified"
+                  ><span class="pill-dot"></span>Qualified</span
+                >
+              </div>
+              <div class="td" style="font-size: 12px">Mar 2, 2025</div>
+              <div class="td">
+                <div class="td-actions">
+                  <div class="action-btn">📞</div>
+                  <div class="action-btn">📝</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pagination">
+            <div class="pagination-info">Showing 1–7 of 148 leads</div>
+            <div class="page-btns">
+              <div class="page-btn">‹</div>
+              <div class="page-btn active">1</div>
+              <div class="page-btn">2</div>
+              <div class="page-btn">3</div>
+              <div class="page-btn">…</div>
+              <div class="page-btn">21</div>
+              <div class="page-btn">›</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     SCREEN 2: LEAD DETAILS
+============================================================ -->
+    <div class="screen" id="screen-details" style="min-height: 100vh">
+      <!-- SIDEBAR (same) -->
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-badge">
+            <div class="logo-icon">🚗</div>
+            <div>
+              <div class="logo-text">LeadPilot</div>
+              <div class="logo-sub">HSR Motors</div>
+            </div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-section-label">Main</div>
+          <div class="nav-item" onclick="showScreen('listing')">
+            <span class="nav-icon">☰</span> Lead Listing
+            <span class="nav-badge">148</span>
+          </div>
+          <div class="nav-item active" onclick="showScreen('details')">
+            <span class="nav-icon">👤</span> Lead Details
+          </div>
+          <div class="nav-item" onclick="showScreen('kanban')">
+            <span class="nav-icon">⬜</span> Lead Management
+          </div>
+          <div class="nav-item" onclick="showScreen('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+          <div class="nav-section-label" style="margin-top: 12px">Tools</div>
+          <div class="nav-item">
+            <span class="nav-icon">📤</span> Import / Export
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">⚙️</span> Automations
+            <span class="auto-tag" style="margin-left: auto">Beta</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🔔</span> Reminders
+            <span class="nav-badge">3</span>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="avatar">RK</div>
+            <div>
+              <div class="user-info-name">Rajan Kumar</div>
+              <div class="user-info-role">Sales Executive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="topbar">
+          <div class="topbar-title">Lead Details</div>
+          <button class="topbar-btn" onclick="showScreen('listing')">
+            ← Back to Listing
+          </button>
+          <div style="flex: 1"></div>
+          <button class="topbar-btn primary" onclick="showScreen('kanban')">
+            Move Stage ↓
+          </button>
+        </div>
+
+        <div class="content">
+          <div class="breadcrumb">
+            <span class="crumb" onclick="showScreen('listing')">Leads</span>
+            <span class="sep">/</span>
+            <span class="current">Arjun Kapoor</span>
+          </div>
+
+          <div class="details-layout">
+            <!-- LEFT COLUMN -->
+            <div class="flex-col">
+              <!-- Hero Card -->
+              <div class="card">
+                <div class="lead-hero">
+                  <div
+                    class="lead-hero-avatar"
+                    style="
+                      background: linear-gradient(135deg, #e8372c, #ff6b35);
+                    "
+                  >
+                    AK
+                  </div>
+                  <div style="flex: 1">
+                    <div class="lead-hero-name">Arjun Kapoor</div>
+                    <div class="lead-hero-meta">
+                      <span class="pill new"
+                        ><span class="pill-dot"></span>New</span
+                      >
+                      <span class="src-tag">🌐 Website</span>
+                      <span style="font-size: 12px; color: var(--text3)"
+                        >Added Today, 9:41am</span
+                      >
+                    </div>
+                  </div>
+                  <div style="text-align: right">
+                    <div
+                      style="
+                        font-family: &quot;Syne&quot;, sans-serif;
+                        font-size: 26px;
+                        font-weight: 800;
+                        color: var(--green);
+                      "
+                    >
+                      87%
+                    </div>
+                    <div style="font-size: 11px; color: var(--text3)">
+                      Lead Score
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div
+                  style="
+                    padding: 14px 20px;
+                    border-bottom: 1px solid var(--border);
+                  "
+                >
+                  <div class="quick-actions">
+                    <button class="q-btn call">📞 Log Call</button>
+                    <button class="q-btn whatsapp">💬 WhatsApp</button>
+                    <button class="q-btn">📅 Schedule Visit</button>
+                    <button class="q-btn">📋 Create Quote</button>
+                    <button class="q-btn danger">✕ Mark Not Interested</button>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <div class="info-grid">
+                    <div class="info-field">
+                      <label>Phone</label>
+                      <div class="value mono">+91 98765 43210</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Email</label>
+                      <div class="value">arjun.kapoor@gmail.com</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Interested In</label>
+                      <div class="value">Swift Dzire VXI</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Budget</label>
+                      <div class="value">₹8–10 Lakh</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Preferred Fuel</label>
+                      <div class="value">Petrol</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Test Drive</label>
+                      <div class="value" style="color: var(--gold)">
+                        Requested
+                      </div>
+                    </div>
+                    <div class="info-field">
+                      <label>Location</label>
+                      <div class="value">HSR Layout, Bangalore</div>
+                    </div>
+                    <div class="info-field">
+                      <label>Assigned To</label>
+                      <div class="value">
+                        <div class="assign-chip">
+                          <div
+                            class="avatar"
+                            style="width: 20px; height: 20px; font-size: 9px"
+                          >
+                            RK
+                          </div>
+                          Rajan Kumar ▾
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interest Tags -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🏷 Customer Interests</div>
+                  <span class="auto-tag">AI-Detected</span>
+                </div>
+                <div class="card-body">
+                  <div class="automation-hint">
+                    🤖 These interest tags were auto-detected from the lead's
+                    web enquiry form using AI.
+                  </div>
+                  <div>
+                    <span class="interest-tag">✅ Finance Required</span>
+                    <span class="interest-tag">⚡ Petrol Preferred</span>
+                    <span class="interest-tag">🔄 Exchange Old Car</span>
+                    <span class="interest-tag">📅 Buying within 2 weeks</span>
+                    <span class="interest-tag">🚗 First-time buyer</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Activity Timeline -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🕐 Activity Timeline</div>
+                  <button
+                    class="topbar-btn"
+                    style="font-size: 12px; padding: 5px 10px"
+                  >
+                    + Add Note
+                  </button>
+                </div>
+                <div
+                  class="card-body"
+                  style="padding-top: 4px; padding-bottom: 4px"
+                >
+                  <div class="timeline-item">
+                    <div class="timeline-icon status">🔄</div>
+                    <div style="flex: 1">
+                      <div class="timeline-content-title">
+                        Status Changed to <strong>New</strong>
+                      </div>
+                      <div class="timeline-content-body">
+                        Lead created from Website enquiry form
+                      </div>
+                      <div class="timeline-time">Today, 9:41am · System</div>
+                    </div>
+                  </div>
+
+                  <div class="timeline-item">
+                    <div class="timeline-icon note">📝</div>
+                    <div style="flex: 1">
+                      <div class="timeline-content-title">Auto-Assignment</div>
+                      <div class="timeline-content-body">
+                        Lead auto-assigned to Rajan Kumar based on round-robin
+                        rule
+                      </div>
+                      <div class="timeline-time">
+                        Today, 9:41am · Automation
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="note-input-area">
+                  <textarea
+                    placeholder="Add a note, call log, or update…"
+                  ></textarea>
+                  <button
+                    class="topbar-btn primary"
+                    style="height: 60px; white-space: nowrap"
+                  >
+                    Save Note
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="flex-col">
+              <!-- Status Update -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">🔄 Update Status</div>
+                </div>
+                <div class="card-body">
+                  <div class="form-group" style="margin-bottom: 12px">
+                    <label>Current Status</label>
+                    <select class="status-select">
+                      <option>🔵 New</option>
+                      <option>🟡 Contacted</option>
+                      <option>🟢 Qualified</option>
+                      <option>🔴 Not Interested</option>
+                      <option>🟠 Follow-up Needed</option>
+                      <option>🟣 Closed / Won</option>
+                    </select>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 12px">
+                    <label>Remark</label>
+                    <textarea
+                      class="form-input"
+                      style="
+                        height: 60px;
+                        resize: none;
+                        font-family: &quot;DM Sans&quot;, sans-serif;
+                      "
+                      placeholder="e.g. Left voicemail, will call back tomorrow…"
+                    ></textarea>
+                  </div>
+                  <div class="form-group" style="margin-bottom: 12px">
+                    <label>Tag Team Member</label>
+                    <select class="form-input">
+                      <option>@Rajan Kumar (Assigned)</option>
+                      <option>@Sunita Pillai</option>
+                      <option>@Amit Varma</option>
+                      <option>@Neha Jain</option>
+                      <option>@Bhavna Mehta (Manager)</option>
+                    </select>
+                  </div>
+                  <button
+                    class="topbar-btn primary"
+                    style="width: 100%; justify-content: center"
+                  >
+                    Update Status
+                  </button>
+                </div>
+              </div>
+
+              <!-- Lead Score Breakdown -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">📈 Lead Score</div>
+                  <span class="auto-tag">AI</span>
+                </div>
+                <div
+                  class="card-body"
+                  style="display: flex; flex-direction: column; gap: 12px"
+                >
+                  <div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 12.5px;
+                        margin-bottom: 5px;
+                      "
+                    >
+                      <span style="color: var(--text2)">Intent Signal</span
+                      ><span style="color: var(--green); font-weight: 600"
+                        >95%</span
+                      >
+                    </div>
+                    <div class="score-track">
+                      <div
+                        class="score-fill"
+                        style="
+                          width: 95%;
+                          background: linear-gradient(
+                            90deg,
+                            var(--green),
+                            #2ed573cc
+                          );
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 12.5px;
+                        margin-bottom: 5px;
+                      "
+                    >
+                      <span style="color: var(--text2)">Budget Fit</span
+                      ><span style="color: var(--gold); font-weight: 600"
+                        >80%</span
+                      >
+                    </div>
+                    <div class="score-track">
+                      <div
+                        class="score-fill"
+                        style="
+                          width: 80%;
+                          background: linear-gradient(
+                            90deg,
+                            var(--gold),
+                            #f5b944cc
+                          );
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 12.5px;
+                        margin-bottom: 5px;
+                      "
+                    >
+                      <span style="color: var(--text2)">Timeline Urgency</span
+                      ><span style="color: var(--accent2); font-weight: 600"
+                        >85%</span
+                      >
+                    </div>
+                    <div class="score-track">
+                      <div
+                        class="score-fill"
+                        style="
+                          width: 85%;
+                          background: linear-gradient(
+                            90deg,
+                            var(--accent2),
+                            #ff6b3580
+                          );
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div
+                      style="
+                        display: flex;
+                        justify-content: space-between;
+                        font-size: 12.5px;
+                        margin-bottom: 5px;
+                      "
+                    >
+                      <span style="color: var(--text2)">Responsiveness</span
+                      ><span style="color: var(--blue); font-weight: 600"
+                        >70%</span
+                      >
+                    </div>
+                    <div class="score-track">
+                      <div
+                        class="score-fill"
+                        style="
+                          width: 70%;
+                          background: linear-gradient(
+                            90deg,
+                            var(--blue),
+                            #3d8ef880
+                          );
+                        "
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reminders -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">⏰ Reminders</div>
+                  <button
+                    class="topbar-btn"
+                    style="font-size: 12px; padding: 5px 10px"
+                  >
+                    + Set
+                  </button>
+                </div>
+                <div class="card-body">
+                  <div class="automation-hint" style="margin-bottom: 0">
+                    💡 No reminders set. Add one to follow up with Arjun.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Team Comments -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">💬 Team Comments</div>
+                  <button
+                    class="topbar-btn"
+                    style="font-size: 12px; padding: 5px 10px"
+                  >
+                    + Comment
+                  </button>
+                </div>
+                <div class="card-body" style="padding-top: 8px">
+                  <div class="comment-item">
+                    <div class="comment-avatar">BM</div>
+                    <div class="comment-content">
+                      <div class="comment-author">
+                        Bhavna Mehta (Business Manager)
+                      </div>
+                      <div class="comment-text">
+                        This lead is high-priority—follow up ASAP. Budget
+                        matches our premium models.
+                      </div>
+                      <div class="comment-time">2 hours ago</div>
+                    </div>
+                  </div>
+                  <div class="comment-item">
+                    <div class="comment-avatar">RK</div>
+                    <div class="comment-content">
+                      <div class="comment-author">Rajan Kumar (Sales)</div>
+                      <div class="comment-text">
+                        Called him, he's interested in test drive. Scheduling
+                        for tomorrow.
+                      </div>
+                      <div class="comment-time">1 hour ago</div>
+                    </div>
+                  </div>
+                  <div class="comment-input">
+                    <textarea
+                      placeholder="Add a comment for the team…"
+                    ></textarea>
+                    <button class="topbar-btn primary" style="margin-top: 8px">
+                      Post Comment
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     SCREEN 3: LEAD MANAGEMENT (Kanban)
+============================================================ -->
+    <div class="screen" id="screen-kanban" style="min-height: 100vh">
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-badge">
+            <div class="logo-icon">🚗</div>
+            <div>
+              <div class="logo-text">LeadPilot</div>
+              <div class="logo-sub">HSR Motors</div>
+            </div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-section-label">Main</div>
+          <div class="nav-item" onclick="showScreen('listing')">
+            <span class="nav-icon">☰</span> Lead Listing
+            <span class="nav-badge">148</span>
+          </div>
+          <div class="nav-item" onclick="showScreen('details')">
+            <span class="nav-icon">👤</span> Lead Details
+          </div>
+          <div class="nav-item active" onclick="showScreen('kanban')">
+            <span class="nav-icon">⬜</span> Lead Management
+          </div>
+          <div class="nav-item" onclick="showScreen('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+          <div class="nav-section-label" style="margin-top: 12px">Tools</div>
+          <div class="nav-item">
+            <span class="nav-icon">📤</span> Import / Export
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">⚙️</span> Automations
+            <span class="auto-tag" style="margin-left: auto">Beta</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🔔</span> Reminders
+            <span class="nav-badge">3</span>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="avatar">RK</div>
+            <div>
+              <div class="user-info-name">Rajan Kumar</div>
+              <div class="user-info-role">Sales Executive</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="topbar">
+          <div class="topbar-title">Lead Management</div>
+          <div style="flex: 1"></div>
+          <button class="topbar-btn">👤 My Leads</button>
+          <button class="topbar-btn">� Reassign</button>
+          <button class="topbar-btn">�🔍 Filter</button>
+          <button
+            class="topbar-btn primary"
+            onclick="
+              document.getElementById('addLeadModal').classList.add('open')
+            "
+          >
+            + Add Lead
+          </button>
+        </div>
+
+        <div class="content">
+          <div class="alert-banner info">
+            🤖 <strong>Automation active:</strong> New website leads are
+            auto-assigned round-robin to available sales agents.
+            <span style="text-decoration: underline; cursor: pointer"
+              >Manage rules →</span
+            >
+          </div>
+
+          <div class="kanban-board">
+            <!-- COL 1: NEW -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #3d8ef8"></div>
+                  New
+                </div>
+                <div class="col-count">34</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #e8372c, #ff6b35);
+                      "
+                    >
+                      AK
+                    </div>
+                    <div class="kcard-name">Arjun Kapoor</div>
+                    <div class="kcard-score">87%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Swift Dzire VXI</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🌐 Website</span
+                    >
+                    <span class="kcard-date">Today</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #ff6b35, #f5b944);
+                      "
+                    >
+                      MJ
+                    </div>
+                    <div class="kcard-name">Meena Joshi</div>
+                    <div class="kcard-score">61%</div>
+                  </div>
+                  <div class="kcard-model">🚗 WagonR LXI CNG</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >📘 Facebook</span
+                    >
+                    <span class="kcard-date">Today</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #9b59f5, #3d8ef8);
+                      "
+                    >
+                      VP
+                    </div>
+                    <div class="kcard-name">Vijay Pillai</div>
+                    <div class="kcard-score">55%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Creta E</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🔍 Google</span
+                    >
+                    <span class="kcard-date">Yesterday</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+
+            <!-- COL 2: CONTACTED -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #f5b944"></div>
+                  Contacted
+                </div>
+                <div class="col-count">52</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard priority" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #3d8ef8, #9b59f5);
+                      "
+                    >
+                      PS
+                    </div>
+                    <div class="kcard-name">Priya Sharma</div>
+                    <div class="kcard-score">72%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Brezza ZXI+</div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: var(--accent2);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    ⏰ Follow-up due today
+                  </div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >📘 Facebook</span
+                    >
+                    <span class="kcard-date">Today</span>
+                  </div>
+                </div>
+                <div class="kcard priority" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #f5b944, #ff6b35);
+                      "
+                    >
+                      SN
+                    </div>
+                    <div class="kcard-name">Sneha Nair</div>
+                    <div class="kcard-score">41%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Baleno Alpha MT</div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: var(--accent);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    ⚠ No response for 3 days
+                  </div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🐦 Twitter</span
+                    >
+                    <span class="kcard-date">Mar 2</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #2ed573, #3d8ef8);
+                      "
+                    >
+                      AT
+                    </div>
+                    <div class="kcard-name">Arun Tiwari</div>
+                    <div class="kcard-score">66%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Nexon XZ+</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🌐 Website</span
+                    >
+                    <span class="kcard-date">Mar 2</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+
+            <!-- COL 3: TEST DRIVE -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #ff6b35"></div>
+                  Test Drive
+                </div>
+                <div class="col-count">14</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #2ed573, #f5b944);
+                      "
+                    >
+                      KR
+                    </div>
+                    <div class="kcard-name">Karan Rao</div>
+                    <div class="kcard-score">91%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Grand Vitara Hybrid</div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: var(--green);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    📅 Booked for Mar 6, 11am
+                  </div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >📘 Facebook</span
+                    >
+                    <span class="kcard-date">Mar 2</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #e8372c, #9b59f5);
+                      "
+                    >
+                      LB
+                    </div>
+                    <div class="kcard-name">Lalita Babu</div>
+                    <div class="kcard-score">78%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Ertiga ZXI</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🎪 Auto Expo</span
+                    >
+                    <span class="kcard-date">Feb 28</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+
+            <!-- COL 4: QUALIFIED -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #2ed573"></div>
+                  Qualified
+                </div>
+                <div class="col-count">28</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #2ed573, #3d8ef8);
+                      "
+                    >
+                      RV
+                    </div>
+                    <div class="kcard-name">Rohit Verma</div>
+                    <div class="kcard-score">94%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Creta SX (O) Diesel</div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: var(--blue);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    💬 Loan pre-approved
+                  </div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🔍 Google Ads</span
+                    >
+                    <span class="kcard-date">Yesterday</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #9b59f5, #3d8ef8);
+                      "
+                    >
+                      AM
+                    </div>
+                    <div class="kcard-name">Ankit Mehta</div>
+                    <div class="kcard-score">68%</div>
+                  </div>
+                  <div class="kcard-model">🚗 Fortuner 4x4 AT</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🎪 Auto Expo</span
+                    >
+                    <span class="kcard-date">Mar 3</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+
+            <!-- COL 5: CLOSED / WON -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #9b59f5"></div>
+                  Closed / Won
+                </div>
+                <div class="col-count">15</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #9b59f5, #e8372c);
+                      "
+                    >
+                      NA
+                    </div>
+                    <div class="kcard-name">Nisha Agarwal</div>
+                    <div class="kcard-score" style="color: var(--purple)">
+                      ✓ Sold
+                    </div>
+                  </div>
+                  <div class="kcard-model">🚗 Breeza ZXI · ₹11.2L</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🌐 Website</span
+                    >
+                    <span class="kcard-date">Mar 1</span>
+                  </div>
+                </div>
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #f5b944, #2ed573);
+                      "
+                    >
+                      SK
+                    </div>
+                    <div class="kcard-name">Suresh Kumar</div>
+                    <div class="kcard-score" style="color: var(--purple)">
+                      ✓ Sold
+                    </div>
+                  </div>
+                  <div class="kcard-model">🚗 Swift VXI · ₹6.8L</div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >📘 Facebook</span
+                    >
+                    <span class="kcard-date">Feb 28</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+
+            <!-- COL 6: NOT INTERESTED -->
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <div class="col-title">
+                  <div class="col-dot" style="background: #ff6464"></div>
+                  Not Interested
+                </div>
+                <div class="col-count">19</div>
+              </div>
+              <div class="kanban-cards">
+                <div class="kcard" onclick="showScreen('details')">
+                  <div class="kcard-top">
+                    <div
+                      class="kcard-avatar"
+                      style="
+                        background: linear-gradient(135deg, #ff6b35, #f5b944);
+                      "
+                    >
+                      DG
+                    </div>
+                    <div class="kcard-name">Divya Gupta</div>
+                    <div class="kcard-score" style="color: var(--text3)">
+                      29%
+                    </div>
+                  </div>
+                  <div class="kcard-model">🚗 Nexon EV Max</div>
+                  <div
+                    style="
+                      font-size: 11px;
+                      color: var(--text3);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    Reason: Budget mismatch
+                  </div>
+                  <div class="kcard-footer">
+                    <span class="src-tag" style="font-size: 10px"
+                      >🌐 Website</span
+                    >
+                    <span class="kcard-date">Mar 2</span>
+                  </div>
+                </div>
+                <button class="k-add-btn">+ Add Lead</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     SCREEN 4: DASHBOARD
+============================================================ -->
+    <div class="screen" id="screen-dashboard" style="min-height: 100vh">
+      <div class="sidebar">
+        <div class="logo">
+          <div class="logo-badge">
+            <div class="logo-icon">🚗</div>
+            <div>
+              <div class="logo-text">LeadPilot</div>
+              <div class="logo-sub">HSR Motors</div>
+            </div>
+            <div class="sync-indicator" title="All data synced">🟢</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <div class="nav-section-label">Main</div>
+          <div class="nav-item" onclick="showScreen('listing')">
+            <span class="nav-icon">☰</span> Lead Listing
+            <span class="nav-badge">148</span>
+          </div>
+          <div class="nav-item" onclick="showScreen('details')">
+            <span class="nav-icon">👤</span> Lead Details
+          </div>
+          <div class="nav-item" onclick="showScreen('kanban')">
+            <span class="nav-icon">⬜</span> Lead Management
+          </div>
+          <div class="nav-item active" onclick="showScreen('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+          </div>
+          <div class="nav-section-label" style="margin-top: 12px">Tools</div>
+          <div class="nav-item">
+            <span class="nav-icon">📤</span> Import / Export
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">⚙️</span> Automations
+            <span class="auto-tag" style="margin-left: auto">Beta</span>
+          </div>
+          <div class="nav-item">
+            <span class="nav-icon">🔔</span> Reminders
+            <span class="nav-badge">3</span>
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div
+              class="avatar"
+              style="background: linear-gradient(135deg, #9b59f5, #3d8ef8)"
+            >
+              BM
+            </div>
+            <div>
+              <div class="user-info-name">Bhavna Mehta</div>
+              <div class="user-info-role">Business Manager</div>
+            </div>
+          </div>
+          <div style="margin-top: 12px; text-align: center">
+            <a
+              href="#"
+              style="
+                color: var(--text3);
+                font-size: 12px;
+                text-decoration: none;
+              "
+              >❓ Help & Tips</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="topbar">
+          <div class="topbar-title">Dashboard</div>
+          <div style="flex: 1"></div>
+          <button class="topbar-btn">📅 This Month ▾</button>
+          <button class="topbar-btn">⬇ Export Report</button>
+        </div>
+
+        <div class="content">
+          <!-- STAT CARDS -->
+          <div class="stats-row">
+            <div class="stat-card blue">
+              <div class="stat-icon">📋</div>
+              <div class="stat-label">Total Leads</div>
+              <div class="stat-value">148</div>
+              <div class="stat-change up">↑ 18% vs last month</div>
+            </div>
+            <div class="stat-card gold">
+              <div class="stat-icon">☎</div>
+              <div class="stat-label">Contacted</div>
+              <div class="stat-value">52</div>
+              <div class="stat-change up">↑ 35%</div>
+            </div>
+            <div class="stat-card green">
+              <div class="stat-icon">🏆</div>
+              <div class="stat-label">Closed / Won</div>
+              <div class="stat-value">15</div>
+              <div class="stat-change up">↑ 7% vs last month</div>
+            </div>
+            <div class="stat-card red">
+              <div class="stat-icon">📉</div>
+              <div class="stat-label">Not Interested</div>
+              <div class="stat-value">19</div>
+              <div class="stat-change down">↑ 3% vs last month</div>
+            </div>
+          </div>
+
+          <!-- CONVERSION + SECONDARY STATS -->
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(3, 1fr);
+              gap: 14px;
+              margin-bottom: 20px;
+            "
+          >
+            <div class="stat-card" style="border-top: 3px solid var(--green)">
+              <div class="stat-label">Conversion Rate</div>
+              <div
+                class="stat-value"
+                style="color: var(--green); font-size: 26px"
+              >
+                10.1%
+              </div>
+              <div class="stat-change up">↑ 2.3 pts vs last month</div>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid var(--purple)">
+              <div class="stat-label">Avg. Response Time</div>
+              <div
+                class="stat-value"
+                style="color: var(--purple); font-size: 26px"
+              >
+                2.4h
+              </div>
+              <div class="stat-change up">↓ 0.6h improved</div>
+            </div>
+            <div class="stat-card" style="border-top: 3px solid var(--accent2)">
+              <div class="stat-label">Revenue Closed</div>
+              <div
+                class="stat-value"
+                style="color: var(--accent2); font-size: 26px"
+              >
+                ₹1.7Cr
+              </div>
+              <div class="stat-change up">↑ 12% vs last month</div>
+            </div>
+          </div>
+
+          <!-- CHARTS ROW -->
+          <div class="charts-row">
+            <!-- BAR CHART: Weekly leads -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📈 Leads by Week (March)</div>
+              </div>
+              <div class="chart-placeholder">
+                <div class="bar-chart">
+                  <div class="bar-group">
+                    <div
+                      class="bar"
+                      style="
+                        height: 54%;
+                        background: linear-gradient(180deg, #3d8ef8, #3d8ef855);
+                      "
+                    >
+                      <div class="bar-val">31</div>
+                    </div>
+                    <div class="bar-label">Wk 1</div>
+                  </div>
+                  <div class="bar-group">
+                    <div
+                      class="bar"
+                      style="
+                        height: 70%;
+                        background: linear-gradient(180deg, #3d8ef8, #3d8ef855);
+                      "
+                    >
+                      <div class="bar-val">42</div>
+                    </div>
+                    <div class="bar-label">Wk 2</div>
+                  </div>
+                  <div class="bar-group">
+                    <div
+                      class="bar"
+                      style="
+                        height: 62%;
+                        background: linear-gradient(180deg, #3d8ef8, #3d8ef855);
+                      "
+                    >
+                      <div class="bar-val">38</div>
+                    </div>
+                    <div class="bar-label">Wk 3</div>
+                  </div>
+                  <div class="bar-group">
+                    <div
+                      class="bar"
+                      style="
+                        height: 61%;
+                        background: linear-gradient(
+                          180deg,
+                          var(--accent),
+                          var(--accent) 55
+                        );
+                      "
+                    >
+                      <div class="bar-val">37</div>
+                    </div>
+                    <div class="bar-label">Wk 4 ▲</div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 16px;
+                    border-top: 1px solid var(--border);
+                    padding-top: 12px;
+                    display: flex;
+                    gap: 20px;
+                  "
+                >
+                  <div style="font-size: 12px; color: var(--text3)">
+                    Total this month:
+                    <strong style="color: var(--text)">148</strong>
+                  </div>
+                  <div style="font-size: 12px; color: var(--text3)">
+                    Daily avg: <strong style="color: var(--text)">5.3</strong>
+                  </div>
+                  <div style="font-size: 12px; color: var(--text3)">
+                    Best day:
+                    <strong style="color: var(--green)">Thursday</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DONUT: Status Breakdown -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🍩 Lead Status Breakdown</div>
+              </div>
+              <div class="chart-placeholder">
+                <div class="donut-wrap">
+                  <svg
+                    class="donut-svg"
+                    width="130"
+                    height="130"
+                    viewBox="0 0 130 130"
+                  >
+                    <!-- Background circle -->
+                    <circle
+                      cx="65"
+                      cy="65"
+                      r="52"
+                      fill="none"
+                      stroke="#1a1e2a"
+                      stroke-width="22"
+                    />
+                    <!-- New: 23% -->
+                    <circle
+                      cx="65"
+                      cy="65"
+                      r="52"
+                      fill="none"
+                      stroke="#3d8ef8"
+                      stroke-width="22"
+                      stroke-dasharray="75 251"
+                      stroke-dashoffset="0"
+                      transform="rotate(-90 65 65)"
+                    />
+                    <!-- Contacted: 35% -->
+                    <circle
+                      cx="65"
+                      cy="65"
+                      r="52"
+                      fill="none"
+                      stroke="#f5b944"
+                      stroke-width="22"
+                      stroke-dasharray="113 251"
+                      stroke-dashoffset="-75"
+                      transform="rotate(-90 65 65)"
+                    />
+                    <!-- Qualified: 19% -->
+                    <circle
+                      cx="65"
+                      cy="65"
+                      r="52"
+                      fill="none"
+                      stroke="#2ed573"
+                      stroke-width="22"
+                      stroke-dasharray="60 251"
+                      stroke-dashoffset="-188"
+                      transform="rotate(-90 65 65)"
+                    />
+                    <!-- Others -->
+                    <circle
+                      cx="65"
+                      cy="65"
+                      r="52"
+                      fill="none"
+                      stroke="#9b59f5"
+                      stroke-width="22"
+                      stroke-dasharray="40 251"
+                      stroke-dashoffset="-248"
+                      transform="rotate(-90 65 65)"
+                    />
+                    <text
+                      x="65"
+                      y="60"
+                      text-anchor="middle"
+                      fill="#eef0f6"
+                      font-size="18"
+                      font-weight="800"
+                      font-family="Syne, sans-serif"
+                    >
+                      148
+                    </text>
+                    <text
+                      x="65"
+                      y="76"
+                      text-anchor="middle"
+                      fill="#5a5f73"
+                      font-size="10"
+                      font-family="DM Sans, sans-serif"
+                    >
+                      total
+                    </text>
+                  </svg>
+                  <div class="donut-legend">
+                    <div class="donut-item">
+                      <div class="donut-dot" style="background: #3d8ef8"></div>
+                      New<span class="donut-pct">23%</span>
+                    </div>
+                    <div class="donut-item">
+                      <div class="donut-dot" style="background: #f5b944"></div>
+                      Contacted<span class="donut-pct">35%</span>
+                    </div>
+                    <div class="donut-item">
+                      <div class="donut-dot" style="background: #2ed573"></div>
+                      Qualified<span class="donut-pct">19%</span>
+                    </div>
+                    <div class="donut-item">
+                      <div class="donut-dot" style="background: #9b59f5"></div>
+                      Closed<span class="donut-pct">10%</span>
+                    </div>
+                    <div class="donut-item">
+                      <div class="donut-dot" style="background: #ff6464"></div>
+                      Not Int.<span class="donut-pct">13%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FUNNEL + SOURCE + TOP AGENTS -->
+          <div
+            style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px"
+          >
+            <!-- CONVERSION FUNNEL -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🔻 Conversion Funnel</div>
+              </div>
+              <div class="card-body">
+                <div class="funnel-container">
+                  <div class="funnel-row">
+                    <div class="funnel-label">Total Leads</div>
+                    <div class="funnel-track">
+                      <div
+                        class="funnel-fill"
+                        style="width: 100%; background: var(--blue)"
+                      >
+                        148
+                      </div>
+                    </div>
+                    <div class="funnel-count">148</div>
+                  </div>
+                  <div class="funnel-row">
+                    <div class="funnel-label">Contacted</div>
+                    <div class="funnel-track">
+                      <div
+                        class="funnel-fill"
+                        style="width: 71%; background: var(--gold)"
+                      >
+                        105
+                      </div>
+                    </div>
+                    <div class="funnel-count">105</div>
+                  </div>
+                  <div class="funnel-row">
+                    <div class="funnel-label">Test Drive</div>
+                    <div class="funnel-track">
+                      <div
+                        class="funnel-fill"
+                        style="width: 27%; background: var(--accent2)"
+                      >
+                        42
+                      </div>
+                    </div>
+                    <div class="funnel-count">42</div>
+                  </div>
+                  <div class="funnel-row">
+                    <div class="funnel-label">Qualified</div>
+                    <div class="funnel-track">
+                      <div
+                        class="funnel-fill"
+                        style="width: 19%; background: var(--green)"
+                      >
+                        28
+                      </div>
+                    </div>
+                    <div class="funnel-count">28</div>
+                  </div>
+                  <div class="funnel-row">
+                    <div class="funnel-label">Closed</div>
+                    <div class="funnel-track">
+                      <div
+                        class="funnel-fill"
+                        style="width: 10%; background: var(--purple)"
+                      >
+                        15
+                      </div>
+                    </div>
+                    <div class="funnel-count">15</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOURCE BREAKDOWN -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">📡 Lead Sources</div>
+              </div>
+              <div class="card-body">
+                <div class="source-row">
+                  <div class="source-name">🌐 Website</div>
+                  <div class="source-track">
+                    <div
+                      class="source-fill"
+                      style="width: 72%; background: var(--blue)"
+                    ></div>
+                  </div>
+                  <div class="source-count">54</div>
+                </div>
+                <div class="source-row">
+                  <div class="source-name">📘 Facebook</div>
+                  <div class="source-track">
+                    <div
+                      class="source-fill"
+                      style="width: 55%; background: #1877f2"
+                    ></div>
+                  </div>
+                  <div class="source-count">41</div>
+                </div>
+                <div class="source-row">
+                  <div class="source-name">🔍 Google Ads</div>
+                  <div class="source-track">
+                    <div
+                      class="source-fill"
+                      style="width: 38%; background: var(--gold)"
+                    ></div>
+                  </div>
+                  <div class="source-count">28</div>
+                </div>
+                <div class="source-row">
+                  <div class="source-name">🎪 Events</div>
+                  <div class="source-track">
+                    <div
+                      class="source-fill"
+                      style="width: 20%; background: var(--accent2)"
+                    ></div>
+                  </div>
+                  <div class="source-count">15</div>
+                </div>
+                <div class="source-row">
+                  <div class="source-name">🐦 Twitter</div>
+                  <div class="source-track">
+                    <div
+                      class="source-fill"
+                      style="width: 13%; background: #1da1f2"
+                    ></div>
+                  </div>
+                  <div class="source-count">10</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOP AGENTS -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">🏅 Top Sales Agents</div>
+              </div>
+              <div class="card-body" style="padding-top: 8px">
+                <div class="mini-table-row">
+                  <div
+                    class="avatar"
+                    style="
+                      width: 28px;
+                      height: 28px;
+                      font-size: 10px;
+                      background: linear-gradient(135deg, #e8372c, #ff6b35);
+                    "
+                  >
+                    RK
+                  </div>
+                  <div class="mini-name">Rajan Kumar</div>
+                  <span class="pill qualified" style="font-size: 11px"
+                    >5 Closed</span
+                  >
+                  <div class="mini-score">⭐ 94%</div>
+                </div>
+                <div class="mini-table-row">
+                  <div
+                    class="avatar"
+                    style="
+                      width: 28px;
+                      height: 28px;
+                      font-size: 10px;
+                      background: linear-gradient(135deg, #3d8ef8, #9b59f5);
+                    "
+                  >
+                    SP
+                  </div>
+                  <div class="mini-name">Sunita Pillai</div>
+                  <span class="pill qualified" style="font-size: 11px"
+                    >4 Closed</span
+                  >
+                  <div class="mini-score">⭐ 88%</div>
+                </div>
+                <div class="mini-table-row">
+                  <div
+                    class="avatar"
+                    style="
+                      width: 28px;
+                      height: 28px;
+                      font-size: 10px;
+                      background: linear-gradient(135deg, #2ed573, #3d8ef8);
+                    "
+                  >
+                    AV
+                  </div>
+                  <div class="mini-name">Amit Varma</div>
+                  <span class="pill qualified" style="font-size: 11px"
+                    >3 Closed</span
+                  >
+                  <div class="mini-score">⭐ 81%</div>
+                </div>
+                <div class="mini-table-row">
+                  <div
+                    class="avatar"
+                    style="
+                      width: 28px;
+                      height: 28px;
+                      font-size: 10px;
+                      background: linear-gradient(135deg, #f5b944, #ff6b35);
+                    "
+                  >
+                    NJ
+                  </div>
+                  <div class="mini-name">Neha Jain</div>
+                  <span class="pill contacted" style="font-size: 11px"
+                    >3 Closed</span
+                  >
+                  <div class="mini-score">⭐ 79%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PENDING ACTIONS / REMINDERS -->
+          <div class="card" style="margin-top: 20px">
+            <div class="card-header">
+              <div class="card-title">🔔 Pending Actions</div>
+              <div style="font-size: 12px; color: var(--text3)">
+                Smart reminders for follow-ups
+              </div>
+            </div>
+            <div class="card-body" style="padding-top: 8px">
+              <div class="reminder-item">
+                <div class="reminder-icon">📞</div>
+                <div class="reminder-content">
+                  <div class="reminder-title">Follow up with Arjun Kapoor</div>
+                  <div class="reminder-meta">Website lead • Due in 2 days</div>
+                </div>
+                <button class="reminder-btn">Call Now</button>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-icon">📧</div>
+                <div class="reminder-content">
+                  <div class="reminder-title">Send quote to Priya Sharma</div>
+                  <div class="reminder-meta">
+                    Facebook lead • Overdue by 1 day
+                  </div>
+                </div>
+                <button class="reminder-btn">Send</button>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-icon">📅</div>
+                <div class="reminder-content">
+                  <div class="reminder-title">
+                    Schedule test drive for Rohan Gupta
+                  </div>
+                  <div class="reminder-meta">Google Ads lead • Due today</div>
+                </div>
+                <button class="reminder-btn">Schedule</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TREND ALERTS -->
+          <div class="card" style="margin-top: 14px">
+            <div class="card-header">
+              <div class="card-title">🚨 Trend Alerts</div>
+              <div style="font-size: 12px; color: var(--text3)">
+                Predictive insights
+              </div>
+            </div>
+            <div class="card-body" style="padding-top: 8px">
+              <div class="alert-item warning">
+                <div class="alert-icon">📉</div>
+                <div class="alert-content">
+                  <div class="alert-title">Facebook leads dropped 30%</div>
+                  <div class="alert-meta">
+                    Check ad spend or campaign performance
+                  </div>
+                </div>
+              </div>
+              <div class="alert-item success">
+                <div class="alert-icon">📈</div>
+                <div class="alert-content">
+                  <div class="alert-title">Website conversions up 15%</div>
+                  <div class="alert-meta">
+                    Landing page optimization working well
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+     MODALS
+============================================================ -->
+
+    <!-- ADD LEAD MODAL -->
+    <div class="modal-overlay" id="addLeadModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">➕ Add New Lead</div>
+          <div
+            class="close-btn"
+            onclick="
+              document.getElementById('addLeadModal').classList.remove('open')
+            "
+          >
+            ✕
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="automation-hint">
+            🤖 AI will auto-score this lead and assign it to the next available
+            agent.
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label
+              ><input class="form-input" placeholder="Arjun" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label
+              ><input class="form-input" placeholder="Kapoor" type="text" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone</label
+              ><input
+                class="form-input"
+                placeholder="+91 XXXXX XXXXX"
+                type="tel"
+              />
+            </div>
+            <div class="form-group">
+              <label>Email</label
+              ><input
+                class="form-input"
+                placeholder="email@example.com"
+                type="email"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Interested Model</label
+              ><input class="form-input" placeholder="e.g. Swift Dzire VXI" />
+            </div>
+            <div class="form-group">
+              <label>Budget (₹)</label
+              ><input class="form-input" placeholder="e.g. 8–10 Lakh" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Lead Source</label>
+              <select class="form-input">
+                <option>🌐 Website</option>
+                <option>📘 Facebook</option>
+                <option>🔍 Google Ads</option>
+                <option>🐦 Twitter</option>
+                <option>🎪 Event / Walk-in</option>
+                <option>📞 Phone Enquiry</option>
+                <option>👥 Referral</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Assign To</label>
+              <select class="form-input">
+                <option>🔄 Auto-assign</option>
+                <option>Rajan Kumar</option>
+                <option>Sunita Pillai</option>
+                <option>Amit Varma</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label>Notes / Remarks</label
+              ><textarea
+                class="form-input"
+                style="
+                  height: 64px;
+                  resize: none;
+                  font-family: &quot;DM Sans&quot;, sans-serif;
+                "
+                placeholder="Any additional notes about this lead…"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="topbar-btn"
+            onclick="
+              document.getElementById('addLeadModal').classList.remove('open')
+            "
+          >
+            Cancel
+          </button>
+          <button
+            class="topbar-btn primary"
+            onclick="
+              if (checkDuplicate()) {
+                document
+                  .getElementById('addLeadModal')
+                  .classList.remove('open');
+                alert(
+                  '✅ Lead added successfully! Auto-assigned to Rajan Kumar.',
+                );
+              }
+            "
+          >
+            Create Lead →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORT MODAL -->
+    <div class="modal-overlay" id="importModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">⬆ Import Leads</div>
+          <div
+            class="close-btn"
+            onclick="
+              document.getElementById('importModal').classList.remove('open')
+            "
+          >
+            ✕
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="automation-hint">
+            🤖 Imported leads will be auto-scored and duplicates will be flagged
+            automatically.
+          </div>
+          <div
+            style="
+              border: 2px dashed var(--border);
+              border-radius: 10px;
+              padding: 30px;
+              text-align: center;
+              cursor: pointer;
+              transition: all 0.15s;
+              margin-bottom: 14px;
+            "
+            onmouseenter="this.style.borderColor = 'var(--accent)'"
+            onmouseleave="this.style.borderColor = 'var(--border)'"
+          >
+            <div style="font-size: 28px; margin-bottom: 8px">📄</div>
+            <div style="font-size: 14px; font-weight: 600; color: var(--text)">
+              Drop your CSV or Excel file here
+            </div>
+            <div style="font-size: 12px; color: var(--text3); margin-top: 4px">
+              or
+              <span
+                style="
+                  color: var(--accent);
+                  text-decoration: underline;
+                  cursor: pointer;
+                "
+                >browse to upload</span
+              >
+            </div>
+            <div style="font-size: 11px; color: var(--text3); margin-top: 8px">
+              Supports: .csv, .xlsx, .xls · Max 5MB
+            </div>
+          </div>
+          <div
+            style="font-size: 12.5px; color: var(--text3); margin-bottom: 8px"
+          >
+            Need a template?
+            <span
+              style="
+                color: var(--blue);
+                text-decoration: underline;
+                cursor: pointer;
+              "
+              >Download sample CSV →</span
+            >
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="topbar-btn"
+            onclick="
+              document.getElementById('importModal').classList.remove('open')
+            "
+          >
+            Cancel
+          </button>
+          <button class="topbar-btn primary">Upload & Import →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN NAV INDICATOR -->
+    <div class="screen-nav-label">
+      <div class="snl-dot"></div>
+      <span id="screenLabel">Screen 1 — Lead Listing</span>
+    </div>
+
+    <script>
+      const screens = {
+        listing: { id: "screen-listing", label: "Screen 1 — Lead Listing" },
+        details: { id: "screen-details", label: "Screen 2 — Lead Details" },
+        kanban: { id: "screen-kanban", label: "Screen 3 — Lead Management" },
+        dashboard: { id: "screen-dashboard", label: "Screen 4 — Dashboard" },
+      };
+
+      function showScreen(name) {
+        Object.values(screens).forEach((s) => {
+          document.getElementById(s.id).classList.remove("active");
+        });
+        document.getElementById(screens[name].id).classList.add("active");
+        document.getElementById("screenLabel").textContent =
+          screens[name].label;
+        window.scrollTo(0, 0);
+      }
+
+      // Filter chips interaction
+      document.querySelectorAll(".filter-chip").forEach((chip) => {
+        chip.addEventListener("click", function () {
+          document
+            .querySelectorAll(".filter-chip")
+            .forEach((c) => c.classList.remove("active"));
+          this.classList.add("active");
+        });
+      });
+
+      // Duplicate detection for add lead
+      function checkDuplicate() {
+        const firstName = document.querySelector(
+          '#addLeadModal input[placeholder="Arjun"]',
+        ).value;
+        const lastName = document.querySelector(
+          '#addLeadModal input[placeholder="Kapoor"]',
+        ).value;
+        const phone = document.querySelector(
+          '#addLeadModal input[type="tel"]',
+        ).value;
+        const email = document.querySelector(
+          '#addLeadModal input[type="email"]',
+        ).value;
+
+        // Simple check (in real app, this would query database)
+        const existingLeads = ["Arjun Kapoor", "Priya Sharma", "Rohan Gupta"];
+        const fullName = `${firstName} ${lastName}`.trim();
+
+        if (
+          existingLeads.includes(fullName) ||
+          phone === "+91 98765 43210" ||
+          email === "arjun@email.com"
+        ) {
+          alert(
+            "⚠️ Duplicate lead detected! This lead already exists in the system.",
+          );
+          return false;
+        }
+        return true;
+      }
+
+      // Simulate new lead notification
+      function simulateNewLead() {
+        // In real app, this would be triggered by API/webhook
+        setTimeout(() => {
+          if (confirm("🔔 New lead from Facebook: John Doe. View now?")) {
+            showScreen("listing");
+          }
+        }, 5000); // Simulate after 5 seconds
+      }
+
+      // Start simulation on page load
+      window.onload = simulateNewLead;
+    </script>
+  </body>
+</html>
